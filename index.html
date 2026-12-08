@@ -15,11 +15,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-<script id="state" type="application/json">{"status":{"39":"Shopping"},"checks":{}}</script>
+<script id="state" type="application/json">{"status":{"39":"Shopping"}}</script>
 <style>
 /* VOICE: a working kitchen tool — direct, quick to scan, no decoration.
-   IDEA: the pass in a restaurant kitchen: tickets on a rail, tonight's menu pinned up.
-   PICTURE: Saturday's menu as three tickets, then the shopping checklist.
+   IDEA: the pass in a restaurant kitchen: tickets on a rail.
+   PICTURE: dinner menus as tickets on a rail, then the recipe list.
    COLOUR and TYPE: white, ink, chile red accent, deep sea teal from the Sinaloa coast; Archivo wide for titles.
    LAYOUT: tabs across the top, one column of tickets, filters above the recipe list. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1415);--ink:light-dark(#151a1b,#eef2f2);--mut:light-dark(#5c6668,#9aa6a8);--line:light-dark(#e3e7e7,#26302f);--card:light-dark(#f6f8f8,#172021);--sea:light-dark(#0f5257,#5fb7bd);--sea-bg:light-dark(#e4f0f0,#13302f);--red:light-dark(#d23a22,#ff7a5f);--red-bg:light-dark(#fbe9e5,#3a1c16)}
@@ -45,20 +45,6 @@ h3{font:700 18px/1.2 Archivo;margin:0 0 8px}
 .ticket p{margin:0 0 10px;color:var(--mut);font-size:15px}
 a{color:var(--sea);font-weight:600}
 .links{display:flex;gap:12px;flex-wrap:wrap;font-size:15px}
-.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
-@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.group{margin-bottom:18px}
-.group h3{font-size:15px;color:var(--sea);border-bottom:2px solid var(--sea);padding-bottom:4px}
-label.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
-label.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--sea);flex:none}
-label.chk.done span{text-decoration:line-through;color:var(--mut)}
-.prog{font:700 15px Archivo;color:var(--sea);margin:0 0 12px}
-ol.time{list-style:none;margin:0;padding:0}
-ol.time li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-ol.time b{color:var(--red);font-size:15px}
-.note{background:var(--sea-bg);border-radius:10px;padding:14px 16px;margin-top:18px;font-size:15px}
-.note h3{color:var(--sea)}
-.note ul{margin:0;padding-left:18px}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
 .filters input,.filters select,.st{font:16px Archivo;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
 .filters input{flex:1 1 220px}
@@ -98,6 +84,7 @@ ol.time b{color:var(--red);font-size:15px}
 .fb .por{grid-column:1/-1;background:var(--sea-bg);border-radius:10px;padding:10px 14px;font-size:15px}
 .fs{padding:12px 0;border-bottom:1px solid var(--line)}
 .fs .t{font-weight:700}
+.src{margin:8px 0 0;font-size:14px;color:var(--mut)}
 .fs p{margin:2px 0 0;color:var(--mut);font-size:15px}
 </style>
 </head>
@@ -106,41 +93,14 @@ ol.time b{color:var(--red);font-size:15px}
   <div class="top"><h1>Cook Book</h1><button id="install" hidden>Install as app</button></div>
   <div id="saved"></div>
   <nav role="tablist">
-    <button role="tab" data-t="sat" aria-selected="true">Saturday</button>
-    <button role="tab" data-t="rec" aria-selected="false">Recipes</button>
+    <button role="tab" data-t="rec" aria-selected="true">Recipes</button>
     <button role="tab" data-t="men" aria-selected="false">Menus</button>
+    <button role="tab" data-t="bre" aria-selected="false">Breakfasts</button>
     <button role="tab" data-t="fit" aria-selected="false">Healthy dinners</button>
   </nav>
 </header>
 <main>
-  <section id="sat">
-    <h2>Saturday dinner · Sinaloa coast</h2>
-    <p class="sub">For 4. Seafood from Irma's restaurant, the rest from the supermarket.</p>
-    <div class="rail" id="tickets"></div>
-    <div class="grid2">
-      <div><h2>Shopping list</h2><p class="prog" id="prog"></p><div id="shop"></div></div>
-      <div>
-        <h2>Timeline</h2>
-        <ol class="time">
-          <li><b>Friday</b><span>Thermomix in this order: pie dough, herb butter, whipped feta. Chill all three.</span></li>
-          <li><b>Sat morning</b><span>Pick up shrimp and fish. Roll out and bake the pear pie.</span></li>
-          <li><b>Sat afternoon</b><span>Clean the shrimp: trim, split the back, devein, dry, butter in the split. Keep on ice.</span></li>
-          <li><b>−90 min</b><span>Boil the potatoes, smash, into a hot oven.</span></li>
-          <li><b>−20 min</b><span>Vitamix the aguachile sauce. Slice and press the fish.</span></li>
-          <li><b>−10 min</b><span>Dress the aguachile and serve the starter.</span></li>
-          <li><b>Main</b><span>Potatoes out, broiler on high. Shrimp 4–5 min, turn once, more butter, lime.</span></li>
-        </ol>
-        <div class="note"><h3>Shrimp, heads on, under the broiler</h3><ul>
-          <li>Preheat the sheet pan under the broiler 5 min for some char.</li>
-          <li>Done when the body is opaque and the head shell is deep orange.</li>
-          <li>Twist the heads off for the girls before serving.</li></ul></div>
-        <div class="note"><h3>Fish for the aguachile</h3><ul>
-          <li>Pargo or huachinango, skinless, about 400 g.</li>
-          <li>Not sierra: too soft and oily to press thin.</li></ul></div>
-      </div>
-    </div>
-  </section>
-  <section id="rec" hidden>
+  <section id="rec">
     <h2>All saved recipes</h2>
     <p class="sub">Sorted by start score: easiest to cook and to source first.</p>
     <div class="filters">
@@ -159,6 +119,11 @@ ol.time b{color:var(--red);font-size:15px}
     <p class="sub">Five complete dinners built from your saves.</p>
     <div id="menus"></div>
   </section>
+  <section id="bre" hidden>
+    <h2>Healthy breakfasts</h2>
+    <p class="sub">Built for the treatment plan: 35–40 g protein, fewer yolks (whole eggs plus whites), fibre from oats, chia, flax, beans or berries. Each serves 2. Psyllium and creatine stay separate.</p>
+    <div id="brelist"></div>
+  </section>
   <section id="fit" hidden>
     <h2>Healthy dinners</h2>
     <p class="sub">Built for the treatment plan: protein first, lots of veg, one portion of complex carbs, nothing fried. Each serves 2; your portion is 150–200 g of protein. Aim for fish 3× and legumes 4× a week.</p>
@@ -175,9 +140,9 @@ ol.time b{color:var(--red);font-size:15px}
 const ST=['To cook','Shopping','Cooked','Skip','To identify'];
 const SRCL={1:'Local',2:'Local + swap',3:'Amazon MX',4:'Hard to source'};
 const KEY='cb-state';
-let state={status:{},checks:{}};
+let state={status:{}};
 try{Object.assign(state,JSON.parse(document.getElementById('state').textContent))}catch(e){}
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){state.status=s.status||{};state.checks=s.checks||{}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){state.status=s.status||{}}}catch(e){}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=u=>/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">Instagram post</a>`:'';
 const R=Object.fromEntries(DATA.recipes.map(r=>[r.n,r]));
@@ -190,16 +155,6 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   try{localStorage.setItem('cb-tab',b.dataset.t)}catch(e){}
 });
 try{const t=localStorage.getItem('cb-tab');if(t)document.querySelector(`nav [data-t=${t}]`)?.click()}catch(e){}
-
-function tickets(){
-  document.getElementById('tickets').innerHTML=DATA.saturday.map(c=>`<div class="ticket"><div class="c">${esc(c.course)}</div><div class="d">${esc(c.dish)}</div><p>${esc(c.tip)}</p><div class="links">${c.ns.map(n=>link(R[n].url)).join('')}</div></div>`).join('');
-}
-function shop(){
-  let tot=0,done=0;
-  document.getElementById('shop').innerHTML=DATA.shopping.map(g=>`<div class="group"><h3>${esc(g.g)}</h3>${g.items.map(it=>{tot++;const on=!!state.checks[it];if(on)done++;return `<label class="chk${on?' done':''}"><input type="checkbox" data-k="${esc(it)}"${on?' checked':''}><span>${esc(it)}</span></label>`}).join('')}</div>`).join('');
-  document.getElementById('prog').textContent=`${done} of ${tot} ticked`;
-}
-document.getElementById('shop').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)state.checks[k]=true;else delete state.checks[k];shop();save()});
 
 const fc=document.getElementById('fc'),fst=document.getElementById('fst'),fp=document.getElementById('fp');
 const PR=['Vegetarian','Shrimp','Fish','Other seafood','Beef','Pork','Chicken','Other','Unknown'];
@@ -221,11 +176,15 @@ function menus(){
 
 const FIT=DATA.fit, FITSAVES=DATA.fitsaves;
 let ftag='All';
+const tagc=t=>t==='Fish'||t==='Shrimp'?'s1':t==='Legumes'?'s2':'pr';
+const srcl=r=>/^https:\/\//.test(r.src||'')?`<p class="src">Source: <a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(r.srcn||'original post')}</a></p>`:'';
+const card=r=>`<details class="fr"><summary><span class="t">${esc(r.name)}</span><span class="pro">≈${r.pro} g<small>protein, your plate</small></span><span class="meta"><span>${r.time} min</span>${r.tags.filter(t=>t!=='Quick').map(t=>`<span class="tag ${tagc(t)}">${esc(t)}</span>`).join('')}<span>${esc(r.gear)}</span></span></summary><div class="fb"><div><h3>Ingredients · serves 2</h3><ul>${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><div><h3>Method</h3><ol>${r.steps.map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div><div class="por"><b>Your portion:</b> ${esc(r.por)}${r.plate?`<br><b>Plating:</b> ${esc(r.plate)}`:''}${srcl(r)}</div></div></details>`;
+function bre(){document.getElementById('brelist').innerHTML=(DATA.breakfast||[]).map(card).join('')}
 function fit(){
   const T=['All','Fish','Legumes','Chicken','Shrimp','Beef','Quick'];
   document.getElementById('fchips').innerHTML=T.map(t=>`<button aria-pressed="${t===ftag}" data-f="${t}">${t==='Quick'?'30 min or less':t}</button>`).join('');
   const rows=FIT.filter(r=>ftag==='All'||r.tags.includes(ftag));
-  document.getElementById('fitlist').innerHTML=rows.map(r=>`<details class="fr"><summary><span class="t">${esc(r.name)}</span><span class="pro">≈${r.pro} g<small>protein, your plate</small></span><span class="meta"><span>${r.time} min</span>${r.tags.filter(t=>t!=='Quick').map(t=>`<span class="tag ${t==='Fish'||t==='Shrimp'?'s1':t==='Legumes'?'s2':'pr'}">${esc(t)}</span>`).join('')}<span>${esc(r.gear)}</span></span></summary><div class="fb"><div><h3>Ingredients · serves 2</h3><ul>${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><div><h3>Method</h3><ol>${r.steps.map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div><div class="por"><b>Your portion:</b> ${esc(r.por)}</div></div></details>`).join('');
+  document.getElementById('fitlist').innerHTML=rows.map(card).join('');
   document.getElementById('fitsaves').innerHTML=FITSAVES.filter(([n])=>R[n]).map(([n,t])=>`<div class="fs"><div class="t">${esc(R[n].dish)} <span class="tag s1">${esc(R[n].protein)}</span></div><p>${esc(t)} ${link(R[n].url)}</p></div>`).join('');
 }
 document.getElementById('fchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ftag=b.dataset.f;fit()});
@@ -236,7 +195,7 @@ function save(){
   catch(e){sv.textContent='Not saved: '+(e?.message||e)}
 }
 
-tickets();shop();list();menus();fit();
+list();menus();bre();fit();
 
 // Offline + install
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
