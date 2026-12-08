@@ -177,11 +177,11 @@ function menus(){
 const FIT=DATA.fit, FITSAVES=DATA.fitsaves;
 let ftag='All';
 const tagc=t=>t==='Fish'||t==='Shrimp'?'s1':t==='Legumes'?'s2':'pr';
-const srcl=r=>/^https:\/\//.test(r.src||'')?`<p class="src">Source: <a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(r.srcn||'original post')}</a></p>`:'';
+const srcl=r=>/^https:\/\//.test(r.src||'')?`<p class="src">Source: <a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(r.srcn||'original post')}</a></p>`:r.srcn?`<p class="src">Source: ${esc(r.srcn)}</p>`:'';
 const card=r=>`<details class="fr"><summary><span class="t">${esc(r.name)}</span><span class="pro">≈${r.pro} g<small>protein, your plate</small></span><span class="meta"><span>${r.time} min</span>${r.tags.filter(t=>t!=='Quick').map(t=>`<span class="tag ${tagc(t)}">${esc(t)}</span>`).join('')}<span>${esc(r.gear)}</span></span></summary><div class="fb"><div><h3>Ingredients · serves 2</h3><ul>${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><div><h3>Method</h3><ol>${r.steps.map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div><div class="por"><b>Your portion:</b> ${esc(r.por)}${r.plate?`<br><b>Plating:</b> ${esc(r.plate)}`:''}${srcl(r)}</div></div></details>`;
 function bre(){document.getElementById('brelist').innerHTML=(DATA.breakfast||[]).map(card).join('')}
 function fit(){
-  const T=['All','Fish','Legumes','Chicken','Shrimp','Beef','Quick'];
+  const T=['All','Fish','Sardines','Legumes','Chicken','Shrimp','Beef','Quick'];
   document.getElementById('fchips').innerHTML=T.map(t=>`<button aria-pressed="${t===ftag}" data-f="${t}">${t==='Quick'?'30 min or less':t}</button>`).join('');
   const rows=FIT.filter(r=>ftag==='All'||r.tags.includes(ftag));
   document.getElementById('fitlist').innerHTML=rows.map(card).join('');
