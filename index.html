@@ -84,6 +84,7 @@ a{color:var(--sea);font-weight:600}
 .fb .por{grid-column:1/-1;background:var(--sea-bg);border-radius:10px;padding:10px 14px;font-size:15px}
 .fs{padding:12px 0;border-bottom:1px solid var(--line)}
 .fs .t{font-weight:700}
+.src{margin:8px 0 0;font-size:14px;color:var(--mut)}
 .fs p{margin:2px 0 0;color:var(--mut);font-size:15px}
 </style>
 </head>
@@ -94,6 +95,7 @@ a{color:var(--sea);font-weight:600}
   <nav role="tablist">
     <button role="tab" data-t="rec" aria-selected="true">Recipes</button>
     <button role="tab" data-t="men" aria-selected="false">Menus</button>
+    <button role="tab" data-t="bre" aria-selected="false">Breakfasts</button>
     <button role="tab" data-t="fit" aria-selected="false">Healthy dinners</button>
   </nav>
 </header>
@@ -116,6 +118,11 @@ a{color:var(--sea);font-weight:600}
     <h2>Dinner menus</h2>
     <p class="sub">Five complete dinners built from your saves.</p>
     <div id="menus"></div>
+  </section>
+  <section id="bre" hidden>
+    <h2>Healthy breakfasts</h2>
+    <p class="sub">Built for the treatment plan: 35–40 g protein, fewer yolks (whole eggs plus whites), fibre from oats, chia, flax, beans or berries. Each serves 2. Psyllium and creatine stay separate.</p>
+    <div id="brelist"></div>
   </section>
   <section id="fit" hidden>
     <h2>Healthy dinners</h2>
@@ -169,11 +176,15 @@ function menus(){
 
 const FIT=DATA.fit, FITSAVES=DATA.fitsaves;
 let ftag='All';
+const tagc=t=>t==='Fish'||t==='Shrimp'?'s1':t==='Legumes'?'s2':'pr';
+const srcl=r=>/^https:\/\//.test(r.src||'')?`<p class="src">Source: <a href="${esc(r.src)}" target="_blank" rel="noopener">${esc(r.srcn||'original post')}</a></p>`:'';
+const card=r=>`<details class="fr"><summary><span class="t">${esc(r.name)}</span><span class="pro">≈${r.pro} g<small>protein, your plate</small></span><span class="meta"><span>${r.time} min</span>${r.tags.filter(t=>t!=='Quick').map(t=>`<span class="tag ${tagc(t)}">${esc(t)}</span>`).join('')}<span>${esc(r.gear)}</span></span></summary><div class="fb"><div><h3>Ingredients · serves 2</h3><ul>${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><div><h3>Method</h3><ol>${r.steps.map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div><div class="por"><b>Your portion:</b> ${esc(r.por)}${r.plate?`<br><b>Plating:</b> ${esc(r.plate)}`:''}${srcl(r)}</div></div></details>`;
+function bre(){document.getElementById('brelist').innerHTML=(DATA.breakfast||[]).map(card).join('')}
 function fit(){
   const T=['All','Fish','Legumes','Chicken','Shrimp','Beef','Quick'];
   document.getElementById('fchips').innerHTML=T.map(t=>`<button aria-pressed="${t===ftag}" data-f="${t}">${t==='Quick'?'30 min or less':t}</button>`).join('');
   const rows=FIT.filter(r=>ftag==='All'||r.tags.includes(ftag));
-  document.getElementById('fitlist').innerHTML=rows.map(r=>`<details class="fr"><summary><span class="t">${esc(r.name)}</span><span class="pro">≈${r.pro} g<small>protein, your plate</small></span><span class="meta"><span>${r.time} min</span>${r.tags.filter(t=>t!=='Quick').map(t=>`<span class="tag ${t==='Fish'||t==='Shrimp'?'s1':t==='Legumes'?'s2':'pr'}">${esc(t)}</span>`).join('')}<span>${esc(r.gear)}</span></span></summary><div class="fb"><div><h3>Ingredients · serves 2</h3><ul>${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><div><h3>Method</h3><ol>${r.steps.map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div><div class="por"><b>Your portion:</b> ${esc(r.por)}</div></div></details>`).join('');
+  document.getElementById('fitlist').innerHTML=rows.map(card).join('');
   document.getElementById('fitsaves').innerHTML=FITSAVES.filter(([n])=>R[n]).map(([n,t])=>`<div class="fs"><div class="t">${esc(R[n].dish)} <span class="tag s1">${esc(R[n].protein)}</span></div><p>${esc(t)} ${link(R[n].url)}</p></div>`).join('');
 }
 document.getElementById('fchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ftag=b.dataset.f;fit()});
@@ -184,7 +195,7 @@ function save(){
   catch(e){sv.textContent='Not saved: '+(e?.message||e)}
 }
 
-list();menus();fit();
+list();menus();bre();fit();
 
 // Offline + install
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
