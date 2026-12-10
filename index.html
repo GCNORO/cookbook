@@ -87,6 +87,26 @@ a{color:var(--sea);font-weight:600}
 .fs .t{font-weight:700}
 .src{margin:8px 0 0;font-size:14px;color:var(--mut)}
 .fs p{margin:2px 0 0;color:var(--mut);font-size:15px}
+#pweeks button{display:flex;flex-direction:column;justify-content:center;line-height:1.15;padding:6px 16px}
+#pweeks small{font:500 12px Archivo;opacity:.8}
+.pcheck{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pday{border-bottom:1px solid var(--line);padding-top:12px}
+.pday.today{border-left:4px solid var(--red);padding-left:10px}
+.pday .fr{border-bottom:0}
+.pday .fr summary{padding-top:6px}
+.ph{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
+.ph b{font-size:15px;color:var(--red);min-width:76px}
+.pswap,.pbtn{margin-left:auto;font:600 14px Archivo;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--sea);cursor:pointer}
+.pbtn{margin-left:0;background:var(--sea);border-color:var(--sea);color:#fff;font-size:15px;min-height:44px;padding:0 18px}
+.pbtn.ghost{background:var(--bg);color:var(--sea);border-color:var(--line)}
+#pshop h3{font-size:16px;color:var(--sea);margin:18px 0 6px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{border-bottom:1px solid var(--line);font-size:15px}
+.plist label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;cursor:pointer}
+.plist input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--sea)}
+.plist input:checked+span{text-decoration:line-through;color:var(--mut)}
+.plist b{white-space:nowrap}
+@media print{header,.pswap,.pbtn,#pweeks{display:none}}
 </style>
 </head>
 <body>
@@ -98,6 +118,7 @@ a{color:var(--sea);font-weight:600}
     <button role="tab" data-t="men" aria-selected="false">Menus</button>
     <button role="tab" data-t="bre" aria-selected="false">Breakfasts</button>
     <button role="tab" data-t="fit" aria-selected="false">Healthy dinners</button>
+    <button role="tab" data-t="plan" aria-selected="false">Plan</button>
   </nav>
 </header>
 <main>
@@ -133,6 +154,18 @@ a{color:var(--sea);font-weight:600}
     <h2 style="margin-top:34px">From your saves that fit</h2>
     <p class="sub">Instagram saves already in the Cook Book that work on the plan, with the tweak to make.</p>
     <div id="fitsaves"></div>
+  </section>
+  <section id="plan" hidden>
+    <h2>4-week dinner plan</h2>
+    <p class="sub">Seven healthy dinners a week, rotating every 4 weeks: fish 3×, legumes 4× or more, red meat at most 2×, no salmon. Tap a dinner for the recipe; <b>Change</b> swaps it for another that keeps the week on plan.</p>
+    <div class="chips" id="pweeks"></div>
+    <div class="pcheck" id="pcheck"></div>
+    <div id="pdays"></div>
+    <h2 id="pshoph" style="margin-top:34px"></h2>
+    <p class="sub">En español, por tienda. Cantidades para 2, redondeadas hacia arriba. Marca lo que ya tienes o compraste.</p>
+    <div class="filters"><button class="pbtn" id="pshare">Share list</button><button class="pbtn ghost" id="pclear">Clear ticks</button></div>
+    <div id="pshop"></div>
+    <p style="margin-top:30px"><button class="pbtn ghost" id="pnew">New 4-week plan</button></p>
   </section>
 </main>
 <script src="data.js"></script>
@@ -199,6 +232,7 @@ function save(){
 }
 
 list();menus();bre();fit();
+window.CB={esc,card};
 
 // Offline + install
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -208,5 +242,6 @@ ib.onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userCh
 addEventListener('appinstalled',()=>{ib.hidden=true});
 }
 </script>
+<script src="planner.js"></script>
 </body>
 </html>
