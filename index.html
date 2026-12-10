@@ -58,6 +58,7 @@ a{color:var(--sea);font-weight:600}
 .s1{background:var(--sea-bg);color:var(--sea)}.s2{background:light-dark(#eef3dc,#252e14);color:light-dark(#4c5f12,#c4dc7a)}.s3{background:light-dark(#fff1d6,#3a2c0e);color:light-dark(#8a5a00,#f5c56a)}.s4{background:var(--red-bg);color:var(--red)}
 .pr{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .r .w{grid-column:1/-1;font-size:14px;color:var(--mut)}
+.r .rx{grid-column:1/-1;border-bottom:0}.r .rx summary{padding:2px 0;display:block}.r .rx summary .t{font-size:15px;color:var(--sea)}.r .rx summary .t::before{content:"▸ "}.r .rx[open] summary .t::before{content:"▾ "}
 .r .side{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .score{font:800 22px Archivo;color:var(--sea);line-height:1}
 .score small{font:600 11px Archivo;color:var(--mut);display:block;text-align:right}
@@ -146,6 +147,8 @@ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='obje
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=u=>/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">Instagram post</a>`:'';
 const R=Object.fromEntries(DATA.recipes.map(r=>[r.n,r]));
+const PREP=Object.fromEntries((DATA.prep||[]).map(p=>[p.n,p])), FITN=Object.fromEntries((DATA.fit||[]).filter(f=>f.n).map(f=>[f.n,f]));
+const how=r=>{const p=PREP[r.n],f=FITN[r.n];if(p)return `<details class="fr rx"><summary><span class="t">Recipe · ${esc(p.yield)}</span></summary><div class="fb"><div><h3>Ingredients</h3><ul>${p.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><div><h3>Method</h3><ol>${p.steps.map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div><div class="por"><b>Note:</b> ${esc(p.note)}<p class="src">${esc(p.basis)}</p></div></div></details>`;if(f)return `<div class="w"><b>Full recipe:</b> in Healthy dinners as “${esc(f.name)}”</div>`;return ''};
 const status=r=>state.status[r.n]||(r.diff?'To cook':'To identify');
 const dots=d=>d?'●'.repeat(d)+'<i>'+'●'.repeat(5-d)+'</i>':'';
 
@@ -165,7 +168,7 @@ function list(){
   const q=document.getElementById('q').value.toLowerCase().trim(),md=+document.getElementById('fd').value,ms=+document.getElementById('fs').value,c=fc.value,s=fst.value,p=fp.value;
   const rows=DATA.recipes.filter(r=>(!q||[r.dish,r.creator,r.hard,r.where,r.cat].join(' ').toLowerCase().includes(q))&&(md===5||(r.diff&&r.diff<=md))&&(ms===4||(r.srcn&&r.srcn<=ms))&&(!c||r.cat===c)&&(!s||status(r)===s)&&(!p||r.protein===p));
   document.getElementById('count').textContent=`${rows.length} of ${DATA.recipes.length} recipes`;
-  document.getElementById('list').innerHTML=rows.map(r=>`<div class="r"><div><div class="t">${esc(r.dish)}</div><div class="meta">${r.diff?`<span class="dots" title="Difficulty ${r.diff} of 5">${dots(r.diff)}</span>`:''}${r.srcn?`<span class="tag s${r.srcn}">${SRCL[r.srcn]}</span>`:''}<span class="tag pr">${esc(r.protein||'Unknown')}</span><span>${esc(r.cat)}</span><span>@${esc(r.creator)}</span>${link(r.url)}</div></div><div class="side">${r.score?`<div class="score">${r.score}<small>score</small></div>`:''}<select class="st" data-n="${r.n}" aria-label="Status">${ST.map(x=>`<option${x===status(r)?' selected':''}>${x}</option>`).join('')}</select></div>${r.hard&&r.hard!=='—'?`<div class="w"><b>Needs:</b> ${esc(r.hard)} — ${esc(r.where)}${r.eq&&r.eq!=='—'?` · <b>Gear:</b> ${esc(r.eq)}`:''}</div>`:(r.eq&&r.eq!=='—'?`<div class="w"><b>Gear:</b> ${esc(r.eq)}</div>`:'')}</div>`).join('');
+  document.getElementById('list').innerHTML=rows.map(r=>`<div class="r"><div><div class="t">${esc(r.dish)}</div><div class="meta">${r.diff?`<span class="dots" title="Difficulty ${r.diff} of 5">${dots(r.diff)}</span>`:''}${r.srcn?`<span class="tag s${r.srcn}">${SRCL[r.srcn]}</span>`:''}<span class="tag pr">${esc(r.protein||'Unknown')}</span><span>${esc(r.cat)}</span><span>@${esc(r.creator)}</span>${link(r.url)}</div></div><div class="side">${r.score?`<div class="score">${r.score}<small>score</small></div>`:''}<select class="st" data-n="${r.n}" aria-label="Status">${ST.map(x=>`<option${x===status(r)?' selected':''}>${x}</option>`).join('')}</select></div>${how(r)}${r.hard&&r.hard!=='—'?`<div class="w"><b>Needs:</b> ${esc(r.hard)} — ${esc(r.where)}${r.eq&&r.eq!=='—'?` · <b>Gear:</b> ${esc(r.eq)}`:''}</div>`:(r.eq&&r.eq!=='—'?`<div class="w"><b>Gear:</b> ${esc(r.eq)}</div>`:'')}</div>`).join('');
 }
 ['q','fd','fs','fc','fp','fst'].forEach(id=>document.getElementById(id).addEventListener('input',list));
 document.getElementById('list').addEventListener('change',e=>{const n=e.target.dataset.n;if(!n)return;state.status[n]=e.target.value;save();if(fst.value)list()});
