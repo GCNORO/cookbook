@@ -178,7 +178,7 @@ let state={status:{}};
 try{Object.assign(state,JSON.parse(document.getElementById('state').textContent))}catch(e){}
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object'){state.status=s.status||{}}}catch(e){}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const link=u=>/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">Instagram post</a>`:'';
+const link=u=>/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${/instagram\.com/.test(u)?'Instagram post':'Original recipe'}</a>`:'';
 const R=Object.fromEntries(DATA.recipes.map(r=>[r.n,r]));
 const PREP=Object.fromEntries((DATA.prep||[]).map(p=>[p.n,p])), FITN=Object.fromEntries((DATA.fit||[]).filter(f=>f.n).map(f=>[f.n,f]));
 const how=r=>{const p=PREP[r.n],f=FITN[r.n];if(p)return `<details class="fr rx"><summary><span class="t">Recipe · ${esc(p.yield)}</span></summary><div class="fb"><div><h3>Ingredients</h3><ul>${p.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><div><h3>Method</h3><ol>${p.steps.map(i=>`<li>${esc(i)}</li>`).join('')}</ol></div><div class="por"><b>Note:</b> ${esc(p.note)}<p class="src">${esc(p.basis)}</p></div></div></details>`;if(f)return `<div class="w"><b>Full recipe:</b> in Healthy dinners as “${esc(f.name)}”</div>`;return ''};
