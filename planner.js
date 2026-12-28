@@ -99,9 +99,11 @@ tomsec:['Tomates deshidratados','g','sup'],
 chipotle:['Chiles chipotles en adobo','g','sup'],
 guajillo:['Chile guajillo seco','g','sup'],
 achiote:['Pasta de achiote','g','sup'],
+pimasado:['Pimiento morrón asado (frasco)','g','sup'],
 ancho:['Chile ancho seco','g','sup'],
 elote:['Elote en grano congelado','g','sup'],
 miso:['Miso blanco','g','ama'],
+harissa:['Pasta harissa','g','ama'],
 gochujang:['Gochujang','g','ama'],
 arandano:['Mermelada de arándano rojo (lingonberry, IKEA)','g','ama'],
 ajvar:['Ajvar (o 1 pimiento rojo asado)','g','ama'],
@@ -132,7 +134,7 @@ vinblanco:['Vinagre blanco o de vino blanco','ml','des'],vinjerez:['Vinagre de j
 azucar:['Azúcar','','des'],tajin:['Tajín','','des'],chilearbol:['Chile de árbol seco','','des'],pimgrano:['Pimienta negra entera','','des'],
 pimblanca:['Pimienta blanca','','des'],pimjamaica:['Pimienta de Jamaica molida','','des'],pimdulce:['Pimentón dulce','','des'],bicarbonato:['Bicarbonato','','des'],
 coriandro:['Cilantro molido (semilla)','','des'],curcuma:['Cúrcuma','','des'],estragon:['Estragón','','des'],
-cebpolvo:['Cebolla en polvo','','des'],ajopolvo:['Ajo en polvo','','des'],
+cebpolvo:['Cebolla en polvo','','des'],valentina:['Salsa Valentina o Huichol','ml','des'],jengibrepolvo:['Jengibre en polvo','','des'],cayena:['Pimienta cayena','','des'],ajopolvo:['Ajo en polvo','','des'],
 };
 // Per dinner (for 2): [key, amount]. Amounts in the catalogue unit; produce converted to grams.
 const SHOP={
@@ -178,6 +180,11 @@ gfwb:[['pescblanco',380],['frijblanco',1],['cebmorada',100],['acelga',250],['che
 guis:[['pechuga',360],['guajillo',15],['ancho',15],['caldo',300],['tomate',250],['cebolla',150],['ajo',10],['comino',0],['oregano',0],['laurel',0],['frijnegro',1],['calabacita',200],['aceite',10],['tortillas',100],['aguacate',60],['cilantro',15],['limon',60]],
 mxfp:[['pescblanco',380],['cebmorada',100],['ajo',10],['pimenton',0],['comino',0],['aceite',10],['tomatecan',400],['salsapescado',10],['frijnegro',1],['elote',150],['espinaca',100],['limon',60],['cilantro',15],['jalapeno',15]],
 lgch:[['pechuga',360],['perejil',20],['cilantro',15],['albahaca',15],['hierbabuena',10],['ajo',10],['limonam',360],['aceite',30],['calabacita',400],['frijblanco',0.5],['cherry',150],['cebmorada',20],['vinvino',10]],
+rof:[['robalo',380],['lentseca',80],['ajo',15],['serrano',10],['cebollin',60],['perejil',40],['limonam',240],['aceite',40],['espinaca',75]],
+cpst:[['pescblanco',400],['acelga',400],['cebolla',120],['ajo',10],['aceite',25],['pimenton',0],['comino',0],['garbanzo',1],['tomatecan',200],['pimasado',60],['aceitunas',30],['limonam',60],['harissa',10],['perejil',10]],
+diab:[['camaron',400],['guajillo',12],['chilearbol',0],['tomate',200],['cebolla',80],['ajo',25],['chipotle',20],['catsup',15],['valentina',10],['oregano',0],['aceite',10],['cebmorada',40],['cilantro',10],['frijnegro',1],['comino',0],['limon',60],['pepino',200],['tajin',0]],
+loub:[['res',320],['cebolla',120],['ajo',15],['perejil',15],['cilantro',15],['aceite',15],['comino',0],['pimdulce',0],['jengibrepolvo',0],['cayena',0],['tomatecan',300],['pastatom',15],['caldo',300],['frijblanco',1],['limonam',60]],
+hoch:[['pechuga',360],['garbanzo',1],['cebmorada',100],['pimiento',150],['brocoli',250],['harissa',25],['naranja',400],['miel',10],['aceite',15],['ajo',5],['comino',0],['yogurt',100],['hierbabuena',10],['ajonjoli',5]],
 };
 
 // ---- Pool and rules
