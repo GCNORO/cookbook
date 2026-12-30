@@ -94,6 +94,8 @@ tortillas:['Tortillas de maíz','g','sup'],
 pita:['Pan pita integral','g','sup'],
 pasta:['Pasta integral (spaghetti o linguine)','g','sup'],
 arroz:['Arroz integral','g','sup'],
+quinoa:['Quinoa','g','sup'],
+pistache:['Pistaches sin sal','g','sup'],
 pepinillos:['Pepinillos en vinagre','g','sup'],
 tomsec:['Tomates deshidratados','g','sup'],
 chipotle:['Chiles chipotles en adobo','g','sup'],
@@ -185,6 +187,7 @@ cpst:[['pescblanco',400],['acelga',400],['cebolla',120],['ajo',10],['aceite',25]
 diab:[['camaron',400],['guajillo',12],['chilearbol',0],['tomate',200],['cebolla',80],['ajo',25],['chipotle',20],['catsup',15],['valentina',10],['oregano',0],['aceite',10],['cebmorada',40],['cilantro',10],['frijnegro',1],['comino',0],['limon',60],['pepino',200],['tajin',0]],
 loub:[['res',320],['cebolla',120],['ajo',15],['perejil',15],['cilantro',15],['aceite',15],['comino',0],['pimdulce',0],['jengibrepolvo',0],['cayena',0],['tomatecan',300],['pastatom',15],['caldo',300],['frijblanco',1],['limonam',60]],
 hoch:[['pechuga',360],['garbanzo',1],['cebmorada',100],['pimiento',150],['brocoli',250],['harissa',25],['naranja',400],['miel',10],['aceite',15],['ajo',5],['comino',0],['yogurt',100],['hierbabuena',10],['ajonjoli',5]],
+mcqb:[['pechuga',300],['harissa',12],['aceite',20],['quinoa',60],['caldo',200],['pepino',250],['cherry',200],['cebmorada',40],['feta',30],['aceitunas',40],['yogurt',60],['pistache',15],['perejil',10]],
 };
 
 // ---- Pool and rules
